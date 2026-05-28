@@ -1,0 +1,117 @@
+body {
+    margin: 0;
+    padding: 0 0 20px 0;
+    text-align: center;
+    font-family: "Smythe", system-ui;
+} 
+
+/* Sections */
+
+.app-container {
+    width: 500px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.header {
+    background-image: url("./images/restaurant-interior.jpg");
+    text-align: start;
+    padding: 10px 50px;
+    margin-bottom: 25px;
+}
+
+.menu-item {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 0px 20px;
+    gap: 2px;
+    border-bottom: solid 1px #D2D2D2
+}
+
+.item {
+    margin-right: auto;
+    text-align: start;
+}
+
+.order-item,
+.order-total {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin: 0 30px;
+    padding: 0;
+}
+
+.order-total {
+    border-top: solid 1px black;
+}
+
+
+/* Typography */
+
+h1 {
+    font-size: 2.5rem;
+}
+
+h2 {
+    font-size: 1.75rem;
+}
+
+h3 {
+    font-size: 1.5rem;
+}
+
+.item-emoji {
+    font-size: 5rem;
+    padding: 0;
+    margin: 0px 0px 0px -30px;
+}
+
+/* .item-name {
+    font-size: 1.75rem;
+} */
+
+.item-ingredients {
+    color: #8B8B8B;
+}
+
+.item-price {
+    font-size: 1.25rem;
+}
+
+.add-item-btn {
+    border: solid 1px #DEDEDE;
+    /* border-radius: 50%; */
+    color: 3C3C3C;
+}
+
+/* Interactive Elements */
+
+#remove-btn {
+    font-family: Verdana, Geneva, Tahoma, sans-serif;
+    margin-right: auto;
+    font-size: 0.6rem;
+    color: #BBBBBB;
+}
+
+.order-btn {
+    width: 100%;
+    padding: 15px;
+    background-color: #16DB99;
+    border: none;
+    font-family: Verdana, Geneva, Tahoma, sans-serif;
+    color: white;
+    font-weight: 600;
+}
+
+/* Utility */
+
+.display {
+    display: inline;
+}
+
+.hidden {
+    display: none;
+}
