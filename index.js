@@ -98,6 +98,7 @@ function processPayment() {
     document.getElementById("form-name").value = ""
     document.getElementById("form-card").value = ""
     document.getElementById("form-cvv").value = ""
+    document.getElementById("pay-btn").innerHTML = `<img src="images/loading-icon.svg" class="loading">`
     setTimeout(() => {
         modal.style.display = "none"
         window.scrollTo(0, document.body.scrollHeight)
