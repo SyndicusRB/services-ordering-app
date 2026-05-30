@@ -1,23 +1,19 @@
 <html>
-
     <head>
-
        <!-- File links -->
         <link rel="stylesheet" href="index.css">
         <script src="index.js" type="module" defer></script>
-
         <!-- Fonts -->
         <link rel="preconnect" href="https://fonts.googleapis.com">
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
         <link href="https://fonts.googleapis.com/css2?family=Smythe&display=swap" rel="stylesheet">
-    
-    </head>
+     </head>
     
     <body>
 
         <header class="header" id="header">
-                <h1>SyndicusRB's Diner</h1>
-                <h2>The best burgers and pizzas in town.</h2>
+            <h1 class="header-text">SyndicusRB's Diner</h1>
+            <h2 class="header-text">The best burgers and pizzas in town.</h2>
         </header>
 
         <div class="app-container">
@@ -59,6 +55,7 @@
                         pattern="[a-zA-Z ]+"
                         minlength="1"
                         placeholder="Enter your name"
+                        required
                     >
                     <label for="form-card" class="form-label">Card details</label>
                     <input
@@ -70,6 +67,7 @@
                         minlength="16"
                         maxlength="16"
                         placeholder="Enter card number"
+                        required
                     >
                     <label for="form-ccv" class="form-label">Enter CCV</label>
                     <input
@@ -81,6 +79,7 @@
                         minlength="3"
                         maxlength="3"
                         placeholder="Enter CVV"
+                        required
                     >
                     
                     <button type="button" class="pay-btn process-btn" id="pay-btn">Pay</button>
@@ -91,4 +90,3 @@
         </div>
     </body>
 </html>
-

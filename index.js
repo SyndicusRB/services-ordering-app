@@ -6,7 +6,6 @@ document.addEventListener("click", function(e) {
     if (e.target.dataset.id) {
         addOrder(e.target.dataset.id)
     } else if (e.target.dataset.remove) {
-        console.log(e)
         removeOrder(e.target.dataset.remove)
     } else if (e.target.id === "order-btn") {
         renderPaymentModal()
@@ -22,19 +21,19 @@ function renderMenu() {
 
     menuArray.forEach(item => {
         menuList += `
-                        <div class="menu-item">
-                            <div class="emoji">
-                                <h3 class="item-emoji" id="item-emoji">${item.emoji}</h3>
-                            </div>
-                            <div class="item" id="item">
-                                <h3 class="item-name" id="item-name">${item.name}</h3>
-                                <p class="item-ingredients">${item.ingredients}</p>
-                                <h3 class="item-price" id="item-price">£${item.price}</h3>
-                            </div>
-                            <div class="menu-btn">
-                                <button class="add-item-btn" id="menu-btn" data-id="${item.id}" type="button">+</button>
-                            </div>
-                        </div>
+            <div class="menu-item">
+                <div class="emoji">
+                    <h3 class="item-emoji" id="item-emoji">${item.emoji}</h3>
+                </div>
+                <div class="item" id="item">
+                    <h3 class="item-name" id="item-name">${item.name}</h3>
+                    <p class="item-ingredients">${item.ingredients}</p>
+                    <h3 class="item-price" id="item-price">£${item.price}</h3>
+                </div>
+                <div class="menu-btn">
+                    <button class="add-item-btn" id="menu-btn" data-id="${item.id}" type="button">+</button>
+                </div>
+            </div>
                     `
     })
     return menuList
@@ -52,15 +51,16 @@ function addOrder(itemId) {
 
 
 function renderOrder() { 
-    document.getElementById("order-container").classList.toggle("hidden")
-
+    if (orderList.length === 1) {
+        document.getElementById("order-container").style.display = "inline"
+    }
     document.getElementById("order-items").innerHTML = orderList.map(item => {
         return ` 
-                    <div class="order-item" id="order-item">
-                        <h3 id="order-name">${item.name}</h3>
-                        <h4 id="remove-btn" data-remove="${orderList.indexOf(item)}">remove</h4>
-                        <h4 id="order-price">£${item.price}</h4>
-                    </div>
+            <div class="order-item" id="order-item">
+                <h3 id="order-name">${item.name}</h3>
+                <h4 id="remove-btn" data-remove="${orderList.indexOf(item)}">remove</h4>
+                <h4 id="order-price">£${item.price}</h4>
+            </div>
                 `
     }).join("")
 }
@@ -78,7 +78,7 @@ function renderTotal() {
 
 function removeOrder(item) {
     orderList.splice(item, 1)
-    if (!orderList) {
+    if (orderList.length === 0) {
         document.getElementById("order-container").style.display = "none"
     }
     renderOrder()
@@ -94,22 +94,28 @@ function closePaymentModal() {
 }
 
 function processPayment() {
-    const payerFirstName = document.getElementById("form-name").value.split(" ").splice(0, 1).toString()
-    document.getElementById("form-name").value = ""
-    document.getElementById("form-card").value = ""
-    document.getElementById("form-cvv").value = ""
-    document.getElementById("pay-btn").innerHTML = `<img src="images/loading-icon.svg" class="loading">`
-    setTimeout(() => {
-        modal.style.display = "none"
-        window.scrollTo(0, document.body.scrollHeight)
-        const paymentSuccessfulText = document.getElementById("order-container")
-        paymentSuccessfulText.innerHTML = `
-            <div class="order-message">
-                <h3>Thanks, ${payerFirstName}! Your order is on its way!</h3>
-            </div>
-            `
-    }, 2000)
-    setTimeout(() => window.location.reload(), 5000)
+    if (document.getElementById("form-name").value &&
+        document.getElementById("form-card").value &&
+        document.getElementById("form-cvv").value) {
+    
+        const payerFirstName = document.getElementById("form-name").value.split(" ").splice(0, 1).toString()
+        document.getElementById("form-name").value = ""
+        document.getElementById("form-card").value = ""
+        document.getElementById("form-cvv").value = ""
+        document.getElementById("pay-btn").innerHTML = `<img src="images/loading-icon.svg" class="loading">`
+        setTimeout(() => {
+            modal.style.display = "none"
+            window.scrollTo(0, document.body.scrollHeight)
+            const paymentSuccessfulText = document.getElementById("order-container")
+            paymentSuccessfulText.innerHTML = `
+                <div class="order-message">
+                    <h3>Thanks, ${payerFirstName}! Your order is on its way!</h3>
+                </div>
+                `
+        }, 2000)
+        setTimeout(() => window.location.reload(), 5000)
+        
+    }
 }
 
 function render() {
