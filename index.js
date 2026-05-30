@@ -8,6 +8,12 @@ document.addEventListener("click", function(e) {
     } else if (e.target.dataset.remove) {
         console.log(e)
         removeOrder(e.target.dataset.remove)
+    } else if (e.target.id === "order-btn") {
+        renderPaymentModal()
+    } else if (e.target.id === "modal-close-btn") {
+        closePaymentModal()
+    } else if (e.target.id === "pay-btn") {
+        processPayment()
     }
 })
 
@@ -46,8 +52,8 @@ function addOrder(itemId) {
 
 
 function renderOrder() { 
-    // document.getElementById("order-container").classList.add("display")
-    // document.getElementById("order-container").classList.remove("hidden")
+    document.getElementById("order-container").classList.toggle("hidden")
+
     document.getElementById("order-items").innerHTML = orderList.map(item => {
         return ` 
                     <div class="order-item" id="order-item">
@@ -67,19 +73,43 @@ function renderTotal() {
     `
         <h3 class="total-text">Total Price:</h3>
         <h4 class="total-price">£${orderTotal}</h4>
-    ` 
-    console.log(orderTotal)
+    `
 }
 
 function removeOrder(item) {
     orderList.splice(item, 1)
-    // if (orderList.length < 1) {
-    //     document.getElementById("order-container").classList.add("display")
-    //     document.getElementById("order-container").classList.remove("hidden")
+    if (!orderList) {
+        document.getElementById("order-container").style.display = "none"
+    }
     renderOrder()
     renderTotal()
 }
 
+function renderPaymentModal() {
+    modal.style.display = "inline"
+}
+
+function closePaymentModal() {
+    modal.style.display = "none"
+}
+
+function processPayment() {
+    const payerFirstName = document.getElementById("form-name").value.split(" ").splice(0, 1).toString()
+    document.getElementById("form-name").value = ""
+    document.getElementById("form-card").value = ""
+    document.getElementById("form-cvv").value = ""
+    setTimeout(() => {
+        modal.style.display = "none"
+        window.scrollTo(0, document.body.scrollHeight)
+        const paymentSuccessfulText = document.getElementById("order-container")
+        paymentSuccessfulText.innerHTML = `
+            <div class="order-message">
+                <h3>Thanks, ${payerFirstName}! Your order is on its way!</h3>
+            </div>
+            `
+    }, 2000)
+    setTimeout(() => window.location.reload(), 5000)
+}
 
 function render() {
     document.getElementById("menu").innerHTML = renderMenu()

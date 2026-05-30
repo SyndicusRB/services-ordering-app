@@ -15,32 +15,79 @@
     
     <body>
 
-        <div class="app-container">
-            
-            <header class="header" id="header">
+        <header class="header" id="header">
                 <h1>SyndicusRB's Diner</h1>
                 <h2>The best burgers and pizzas in town.</h2>
-            </header>
+        </header>
+
+        <div class="app-container">
 
             <section class="menu" id="menu">
                 
             </section>
 
-            <section class="order-container" id="order-container">
+            <section class="order-container hidden" id="order-container">
 
                 <h3 class="order-header">Your order</h3>
-
+                <!-- Rendered in index.js -->
                 <div class="order-items" id="order-items">
-                    
+                <!-- Rendered in index.js -->
                 </div>
+                
                 <div class="order-total" id="order-total">
-                    
+                <!-- Rendered in index.js -->
                 </div>
 
-                <button class="order-btn" id="order-btn">Complete order</button>
+                <button class="order-btn process-btn" id="order-btn">Complete order</button>
 
             </section>
 
+        </div>
+
+        <div class="modal" id="modal">
+            <div class="modal-container">
+                <button class="modal-close-btn" id="modal-close-btn">X</button>
+                <div class="modal-header" id="modal-header">Enter card details</div>
+                <form class="modal-form" id="modal-form">
+
+                    <label for="form-name" class="form-label">Enter name</label>
+                    <input 
+                        class="form-box"
+                        id="form-name"
+                        name="form-name"
+                        type="text"
+                        pattern="[a-zA-Z ]+"
+                        minlength="1"
+                        placeholder="Enter your name"
+                    >
+                    <label for="form-card" class="form-label">Card details</label>
+                    <input
+                        class="form-box"
+                        id="form-card"
+                        name="form-card"
+                        type="text"
+                        pattern="[0-9]+"
+                        minlength="16"
+                        maxlength="16"
+                        placeholder="Enter card number"
+                    >
+                    <label for="form-ccv" class="form-label">Enter CCV</label>
+                    <input
+                        class="form-box"
+                        id="form-cvv"
+                        name="form-cvv"
+                        type="text"
+                        pattern="[0-9]+"
+                        minlength="3"
+                        maxlength="3"
+                        placeholder="Enter CVV"
+                    >
+                    
+                    <button type="button" class="pay-btn process-btn" id="pay-btn">Pay</button>
+
+                </form>
+
+            </div>
         </div>
     </body>
 </html>

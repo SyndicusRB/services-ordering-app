@@ -7,17 +7,18 @@ body {
 
 /* Sections */
 
-.app-container {
-    width: 500px;
-    margin: 0 auto;
-    padding: 0 20px;
-}
-
 .header {
     background-image: url("./images/restaurant-interior.jpg");
     text-align: start;
+    width: 100%;
     padding: 10px 50px;
     margin-bottom: 25px;
+}
+
+.app-container {
+    width: 90%;
+    margin: 0 auto;
+    padding: 0 20px;
 }
 
 .menu-item {
@@ -46,6 +47,59 @@ body {
 
 .order-total {
     border-top: solid 1px black;
+}
+
+.modal {
+    display: inline;
+    position: fixed;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    background-color: white;
+    height: 450px;
+    width: 50%;
+    gap: 30px;
+    margin: 20px;
+    border: solid 1px red;
+    font-family: Verdana, Geneva, Tahoma, sans-serif;
+}
+
+.modal-container {
+    display: flex;
+    flex-direction: column;
+    margin: 10px;
+}
+
+.modal-form {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.form-box {
+    padding: 10px;
+    color: #757575;
+    width: 100%;
+    margin: 10px 20px;
+}
+
+.modal-close-btn {
+    margin-left: auto;
+    background-color: #16DB99;
+    border: none;
+    color: white;
+    padding: 5px 10px;
+    font-weight: 700;
+}
+
+.order-message {
+    background-color: #ECFDF5;
+    margin: 20px auto;
+    width: 90%;
+    padding: 20px;
 }
 
 
@@ -87,6 +141,10 @@ h3 {
     color: 3C3C3C;
 }
 
+.form-label {
+    font-size: 0.75rem;
+}
+
 /* Interactive Elements */
 
 #remove-btn {
@@ -96,13 +154,19 @@ h3 {
     color: #BBBBBB;
 }
 
-.order-btn {
+.order-btn,
+.process-btn {
     width: 100%;
     padding: 15px;
     background-color: #16DB99;
     border: none;
     font-family: Verdana, Geneva, Tahoma, sans-serif;
     color: white;
+    font-weight: 600;
+}
+
+.modal-header {
+    font-size: 1.5rem;
     font-weight: 600;
 }
 
@@ -114,4 +178,14 @@ h3 {
 
 .hidden {
     display: none;
+}
+
+.modal {
+    display: none;
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    margin: auto;
 }
