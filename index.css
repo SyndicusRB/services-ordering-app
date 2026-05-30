@@ -1,6 +1,6 @@
 body {
-    margin: 0;
-    padding: 0 0 20px 0;
+    margin: 0 auto;
+    padding-bottom: 20px;
     text-align: center;
     font-family: "Smythe", system-ui;
 } 
@@ -9,10 +9,15 @@ body {
 
 .header {
     background-image: url("./images/restaurant-interior.jpg");
+    background-repeat: no-repeat;
     text-align: start;
     width: 100%;
-    padding: 10px 50px;
+    padding: 10px 0;
     margin-bottom: 25px;
+}
+
+.header-text {
+    padding-left: 50px;
 }
 
 .app-container {
@@ -136,7 +141,8 @@ h3 {
 
 .add-item-btn {
     border: solid 1px #DEDEDE;
-    /* border-radius: 50%; */
+    border-radius: 50%;
+    padding: 5px;
     color: 3C3C3C;
 }
 
@@ -162,6 +168,11 @@ h3 {
     font-family: Verdana, Geneva, Tahoma, sans-serif;
     color: white;
     font-weight: 600;
+}
+
+.add-item-btn:hover,
+.add-item-btn:focus {
+    background-color: lightblue;
 }
 
 .modal-header {
